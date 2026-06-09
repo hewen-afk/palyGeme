@@ -1,0 +1,251 @@
+:root {
+  --ink: #1f2937;
+  --muted: #6b7280;
+  --accent: #ea580c;
+  --accent-dark: #c2410c;
+  --line: #e7d8c8;
+  --card: rgba(255, 253, 248, 0.92);
+  --shadow: 0 18px 50px rgba(84, 45, 13, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: "Segoe UI", "PingFang SC", sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(234, 88, 12, 0.18), transparent 28%),
+    linear-gradient(135deg, #f9f4ea, #f0e3d1 52%, #ead6ba);
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+.app {
+  width: min(1180px, calc(100% - 32px));
+  margin: 32px auto;
+  padding-bottom: 32px;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.3fr 0.9fr;
+  gap: 20px;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--accent-dark);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  font-size: clamp(40px, 5vw, 68px);
+  line-height: 1;
+  margin-bottom: 14px;
+}
+
+.subtitle {
+  max-width: 620px;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.status-card,
+.panel {
+  background: var(--card);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+}
+
+.status-card {
+  display: grid;
+  gap: 18px;
+  padding: 24px;
+}
+
+.status-card span,
+.field span,
+.brush-control span,
+.hint,
+.message {
+  color: var(--muted);
+}
+
+.status-card strong {
+  display: block;
+  margin-top: 6px;
+  font-size: 28px;
+}
+
+.game-grid {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 20px;
+}
+
+.panel {
+  padding: 22px;
+}
+
+.canvas-panel {
+  grid-column: 2;
+  grid-row: span 3;
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+input,
+select,
+button {
+  border-radius: 14px;
+  border: 1px solid var(--line);
+}
+
+input,
+select {
+  width: 100%;
+  padding: 12px 14px;
+  background: #fff;
+}
+
+button {
+  padding: 12px 16px;
+  cursor: pointer;
+  background: #fff7ed;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+}
+
+button.primary {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+button.ghost {
+  background: transparent;
+}
+
+.button-row,
+.guess-box,
+.panel-head {
+  display: flex;
+  gap: 10px;
+}
+
+.button-row {
+  margin-top: 12px;
+}
+
+.button-row button,
+.guess-box button {
+  flex: 1;
+}
+
+.panel-head {
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.word-card {
+  min-height: 112px;
+  display: grid;
+  place-items: center;
+  border: 2px dashed #f59e0b;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #fffaf0, #fff1dd);
+  font-size: clamp(24px, 4vw, 40px);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-align: center;
+  padding: 20px;
+}
+
+.hidden-word {
+  color: transparent;
+  text-shadow: 0 0 14px rgba(31, 41, 55, 0.35);
+}
+
+#drawingBoard {
+  width: 100%;
+  border-radius: 24px;
+  background:
+    linear-gradient(#fff, #fff) padding-box,
+    repeating-linear-gradient(
+      0deg,
+      transparent 0,
+      transparent 29px,
+      rgba(148, 163, 184, 0.18) 30px
+    );
+  border: 2px solid #eedfca;
+  touch-action: none;
+}
+
+.guess-box {
+  margin-bottom: 14px;
+}
+
+.message {
+  min-height: 26px;
+}
+
+.history {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.history li {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #fff7ed;
+}
+
+@media (max-width: 900px) {
+  .hero,
+  .game-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .canvas-panel {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .button-row,
+  .guess-box,
+  .panel-head {
+    flex-direction: column;
+  }
+}
